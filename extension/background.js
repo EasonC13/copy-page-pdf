@@ -1,5 +1,6 @@
 // Copy Page as PDF — background service worker
 const HOST = "com.eason.copy_page_pdf";
+const HELP_URL = "https://github.com/EasonC13/copy-page-pdf#install-the-clipboard-helper";
 
 function setBadge(tabId, text, color) {
   chrome.action.setBadgeText({ tabId, text });
@@ -64,7 +65,8 @@ async function copyPage(tab) {
     // Fallback: no helper installed -> download the PDF instead
     await chrome.downloads.download({ url: "data:application/pdf;base64," + data, filename: name, saveAs: false });
     setBadge(tabId, "↓", "#c80");
-    notify("PDF downloaded (not copied)", "Clipboard helper not found: " + e.message + ". Run install.sh to enable copying.");
+    notify("PDF downloaded (not copied)", "Install the small clipboard helper once to enable copying. Opening setup page…");
+    chrome.tabs.create({ url: HELP_URL });
     return { ok: false, downloaded: true, error: e.message };
   }
 }
@@ -106,7 +108,8 @@ chrome.printerProvider.onPrintRequested.addListener(async (job, cb) => {
     notify("PDF copied to clipboard", "Press Cmd+V in ChatGPT to attach it.");
     cb("OK");
   } catch (e) {
-    notify("Copy PDF to Clipboard failed", e.message);
+    notify("Copy PDF to Clipboard failed", "Install the clipboard helper (opening setup page): " + e.message);
+    chrome.tabs.create({ url: HELP_URL });
     cb("FAILED");
   }
 });

@@ -4,8 +4,10 @@
 #        bash install.sh --uninstall
 set -euo pipefail
 NAME=com.eason.copy_page_pdf
-EXT_ID=maoccdldjffgggdfdhmboflikjehljbj
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# Dev (unpacked) ID and Chrome Web Store ID
+EXT_IDS=(maoccdldjffgggdfdhmboflikjehljbj STORE_ID_PLACEHOLDER)
+RAW=https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
 
 if [[ "$(uname)" == Darwin ]]; then
   APP="$HOME/Library/Application Support/CopyPagePDF"
@@ -31,7 +33,12 @@ if [[ "${1:-}" == --uninstall ]]; then
 fi
 
 mkdir -p "$APP"
-install -m 0755 "$HERE/host/copy_page_pdf_host.pl" "$APP/copy_page_pdf_host.pl"
+if [[ -f "$HERE/host/copy_page_pdf_host.pl" ]]; then
+  install -m 0755 "$HERE/host/copy_page_pdf_host.pl" "$APP/copy_page_pdf_host.pl"
+else
+  curl -fsSL "$RAW/host/copy_page_pdf_host.pl" -o "$APP/copy_page_pdf_host.pl"; chmod 0755 "$APP/copy_page_pdf_host.pl"
+fi
+ORIGINS=""; for id in "${EXT_IDS[@]}"; do [[ "$id" == STORE_ID_PLACEHOLDER ]] && continue; ORIGINS+="${ORIGINS:+, }\"chrome-extension://$id/\""; done
 n=0
 for b in "${ALL[@]}"; do
   [[ -n "$b" && -d "$b" ]] || continue
@@ -42,10 +49,10 @@ for b in "${ALL[@]}"; do
   "description": "Copy Page as PDF clipboard helper",
   "path": "$APP/copy_page_pdf_host.pl",
   "type": "stdio",
-  "allowed_origins": ["chrome-extension://$EXT_ID/"]
+  "allowed_origins": [$ORIGINS]
 }
 JSON
   echo "Registered helper for: $b"; n=$((n+1))
 done
 [[ $n -gt 0 ]] || echo "No browser profile folder found. Open Chrome once, then re-run."
-echo "Done. Now load the 'extension' folder via chrome://extensions > Developer mode > Load unpacked."
+echo "Done. Restart is not needed; just use the extension."
