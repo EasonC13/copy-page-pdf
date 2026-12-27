@@ -17,6 +17,19 @@ async def m():
             r=await c.call("Page.captureScreenshot",{"format":"png"},s); open(sys.argv[3],"wb").write(base64.b64decode(r["data"])); print("ok")
         elif cmd=="nav":
             await c.call("Page.navigate",{"url":sys.argv[3]},s); print("ok")
+        elif cmd=="clicksel":
+            r=await c.call("Runtime.evaluate",{"expression":"(()=>{const e=document.querySelector(%s);e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()"%json.dumps(sys.argv[3]),"returnByValue":True},s)
+            x,y=r["result"]["value"]
+            for t in ("mouseMoved","mousePressed","mouseReleased"):
+                await c.call("Input.dispatchMouseEvent",{"type":t,"x":x,"y":y,"button":"left","clickCount":1},s)
+                await asyncio.sleep(0.3)
+            print("clicked",x,y)
+        elif cmd=="clickxy":
+            x,y=float(sys.argv[3]),float(sys.argv[4])
+            for t in ("mouseMoved","mousePressed","mouseReleased"):
+                await c.call("Input.dispatchMouseEvent",{"type":t,"x":x,"y":y,"button":"left","clickCount":1},s)
+                await asyncio.sleep(0.2)
+            print("clicked")
         elif cmd=="type":
             await c.call("Runtime.evaluate",{"expression":sys.argv[3]},s)
             await c.call("Input.insertText",{"text":open(sys.argv[4]).read()},s); print("typed")

@@ -78,7 +78,7 @@ self.__copyPage = copyPage;
 // ---- Virtual printer: Cmd+P -> Destination "Copy PDF to Clipboard" ----
 const PRINTER_ID = "copy-pdf-to-clipboard";
 chrome.printerProvider.onGetPrintersRequested.addListener((cb) => {
-  cb([{ id: PRINTER_ID, name: "Copy PDF to Clipboard", description: "Paste into ChatGPT / Claude with Cmd+V" }]);
+  cb([{ id: PRINTER_ID, name: "Copy PDF to Clipboard", description: "Copies the PDF file so you can paste it anywhere" }]);
 });
 chrome.printerProvider.onGetCapabilityRequested.addListener((printerId, cb) => {
   cb({
@@ -105,7 +105,7 @@ chrome.printerProvider.onPrintRequested.addListener(async (job, cb) => {
   try {
     const data = await blobToBase64(job.document);
     await sendToHost({ name: safeName(job.title, ""), data });
-    notify("PDF copied to clipboard", "Press Cmd+V in ChatGPT to attach it.");
+    notify("PDF copied to clipboard", "Paste it anywhere with Cmd+V / Ctrl+V.");
     cb("OK");
   } catch (e) {
     notify("Copy PDF to Clipboard failed", "Install the clipboard helper (opening setup page): " + e.message);
