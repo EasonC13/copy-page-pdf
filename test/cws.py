@@ -17,8 +17,13 @@ async def m():
             r=await c.call("Page.captureScreenshot",{"format":"png"},s); open(sys.argv[3],"wb").write(base64.b64decode(r["data"])); print("ok")
         elif cmd=="nav":
             await c.call("Page.navigate",{"url":sys.argv[3]},s); print("ok")
+        elif cmd=="type":
+            await c.call("Runtime.evaluate",{"expression":sys.argv[3]},s)
+            await c.call("Input.insertText",{"text":open(sys.argv[4]).read()},s); print("typed")
         elif cmd=="files":
             doc=await c.call("DOM.getDocument",{"depth":-1,"pierce":True},s)
-            q=await c.call("DOM.querySelector",{"nodeId":doc["root"]["nodeId"],"selector":sys.argv[3]},s)
+            qa=await c.call("DOM.querySelectorAll",{"nodeId":doc["root"]["nodeId"],"selector":sys.argv[3].split('#')[0]},s)
+            idx=int(sys.argv[3].split('#')[1]) if '#' in sys.argv[3] else 0
+            q={"nodeId":qa["nodeIds"][idx]}
             await c.call("DOM.setFileInputFiles",{"nodeId":q["nodeId"],"files":sys.argv[4:]},s); print("set")
 asyncio.run(m())
