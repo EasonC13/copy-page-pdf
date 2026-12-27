@@ -5,7 +5,7 @@
 set -euo pipefail
 NAME=com.eason.copy_page_pdf
 # Dev (unpacked) ID and Chrome Web Store ID
-EXT_IDS=(maoccdldjffgggdfdhmboflikjehljbj STORE_ID_PLACEHOLDER)
+EXT_IDS=(maoccdldjffgggdfdhmboflikjehljbj lmahaaejnpkocljkngnbpmgkkiepnbed)
 RAW=https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
 

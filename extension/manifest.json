@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Copy Page as PDF",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "One click: save the current page as a PDF and put the file on the clipboard, ready to paste into ChatGPT.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3muZvVVlGjYgH8uCN/JftKCfGYfTGiImWynmhN3DZUgnngPsAOC6U6l9gtcuFjUBo817d9s+cWC0WvFdl5+eEKl5P6BctKhQ1T9adMnvP2awjxk/53LaNDEohPwbAJAZvdO1lYjq1yUfr5ISkSBa7PVwPZaeMN9A2OpDFY4wtNp/yuaEfpjtPlM4uhaIktxJy9fxbgUbuh8EhPgWbEbGZP+fEYDd6H8vyV+WNXvXiUXmFaQ3F94pTvKx7mmikRnAqo0RdM6q7SKLemuNvIhOqKNFdrS/F+tJcMjoHIiYKwfX4ZwhObozVBQosS2jtJuNezbk1VwebK+IDUcmW0LkuQIDAQAB",
   "permissions": [
@@ -16,7 +16,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Copy page as PDF (Alt+Shift+P)",
+    "default_title": "Copy page as PDF (Cmd/Ctrl+Shift+P)",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",
@@ -33,8 +33,8 @@
   "commands": {
     "_execute_action": {
       "suggested_key": {
-        "default": "Alt+Shift+P",
-        "mac": "Alt+Shift+P"
+        "default": "Ctrl+Shift+P",
+        "mac": "Command+Shift+P"
       },
       "description": "Copy page as PDF"
     }
