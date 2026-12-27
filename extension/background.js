@@ -72,3 +72,41 @@ async function copyPage(tab) {
 chrome.action.onClicked.addListener((tab) => { copyPage(tab); });
 // test hook (only reachable from this extension's own pages / devtools)
 self.__copyPage = copyPage;
+
+// ---- Virtual printer: Cmd+P -> Destination "Copy PDF to Clipboard" ----
+const PRINTER_ID = "copy-pdf-to-clipboard";
+chrome.printerProvider.onGetPrintersRequested.addListener((cb) => {
+  cb([{ id: PRINTER_ID, name: "Copy PDF to Clipboard", description: "Paste into ChatGPT / Claude with Cmd+V" }]);
+});
+chrome.printerProvider.onGetCapabilityRequested.addListener((printerId, cb) => {
+  cb({
+    version: "1.0",
+    printer: {
+      supported_content_type: [{ content_type: "application/pdf" }],
+      color: { option: [{ type: "STANDARD_COLOR", is_default: true }, { type: "STANDARD_MONOCHROME" }] },
+      copies: { default: 1, max: 1 },
+      page_orientation: { option: [{ type: "PORTRAIT", is_default: true }, { type: "LANDSCAPE" }, { type: "AUTO" }] },
+      media_size: { option: [
+        { name: "NA_LETTER", width_microns: 215900, height_microns: 279400, is_default: true, custom_display_name: "Letter" },
+        { name: "ISO_A4", width_microns: 210000, height_microns: 297000, custom_display_name: "A4" },
+      ] },
+    },
+  });
+});
+async function blobToBase64(blob) {
+  const u8 = new Uint8Array(await blob.arrayBuffer());
+  let s = "";
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+chrome.printerProvider.onPrintRequested.addListener(async (job, cb) => {
+  try {
+    const data = await blobToBase64(job.document);
+    await sendToHost({ name: safeName(job.title, ""), data });
+    notify("PDF copied to clipboard", "Press Cmd+V in ChatGPT to attach it.");
+    cb("OK");
+  } catch (e) {
+    notify("Copy PDF to Clipboard failed", e.message);
+    cb("FAILED");
+  }
+});

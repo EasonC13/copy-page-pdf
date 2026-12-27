@@ -3,7 +3,7 @@ import asyncio, json, sys, urllib.request, base64
 import websockets
 
 PORT = 9440
-EXT_PATH = sys.argv[1]
+EXT_PATH = sys.argv[1] if len(sys.argv) > 1 else None
 TEST_URL = sys.argv[2] if len(sys.argv) > 2 else "https://en.wikipedia.org/wiki/PDF"
 OUT = sys.argv[3] if len(sys.argv) > 3 else "/tmp/cpp_shot.png"
 
@@ -91,4 +91,5 @@ async def main():
         print("chatgpt screenshot:", OUT)
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
