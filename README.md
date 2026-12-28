@@ -1,18 +1,27 @@
-# Copy Page as Text
+# Copy Page as PDF
 
-Press **Cmd+Shift+P** (Ctrl+Shift+P) or click the toolbar icon to copy everything you can see on the current page, as text, to your clipboard. Paste it into an AI chat, a chat app or a note as context.
+Press **Cmd+Shift+P** (Ctrl+Shift+P) and the current page, images included, is on your clipboard as a **PDF file**. Paste it into ChatGPT, Discord or any app that accepts files.
 
-- Copies what *your* browser rendered, including content behind logins, comments and reviews that have loaded, and text inside frames.
-- If you have selected text, only the selection is copied.
-- The copied text starts with the page title, URL and time.
-- Content that loads only when you scroll (for example more reviews) must be scrolled into view first.
+- **Copy as PDF:** Cmd+Shift+P, the toolbar icon, or Cmd+P → Destination → *See more…* → **Copy PDF to Clipboard**. Needs the one-time helper below.
+- **Copy as text:** Option+Shift+C (Alt+Shift+C) or right-click the icon → *Copy page as text*. Works without the helper.
 
-No helper, no account, no network requests. See [PRIVACY.md](PRIVACY.md).
+## Install the clipboard helper
 
-## Development
-Load `extension/` with chrome://extensions → Developer mode → Load unpacked.
+Browsers do not allow extensions to put files on the clipboard, so copying a PDF needs a tiny local helper. Install it once (macOS or Linux) by pasting this into Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main/install.sh | bash
+```
+
+It installs one Perl script and registers it for Chrome, Brave, Edge, Arc and Chromium. No admin rights and no background process. Without it, Copy as PDF downloads the PDF instead. Windows is not supported yet.
+
+Uninstall: `curl -fsSL https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main/install.sh | bash -s -- --uninstall`
+
+## Notes
+- Copy as PDF briefly shows Chrome's "started debugging this browser" bar while Chrome's own print engine renders the tab.
+- PDFs are kept in your cache folder for 2 days. Nothing is uploaded. See [PRIVACY.md](PRIVACY.md).
 
 ---
 
 ### 中文說明
-按 Cmd+Shift+P（Windows：Ctrl+Shift+P）或點工具列圖示，把目前頁面上看得到的所有文字（含留言、評論）複製到剪貼簿，直接貼給 ChatGPT、Discord 等當 context。有反白文字時只複製反白部分；需要捲動才載入的內容請先捲到。
+按 Cmd+Shift+P，整頁（含圖片）變成 PDF 檔放進剪貼簿，直接貼給 ChatGPT、Discord。第一次要在終端機貼上上面那行安裝小幫手。只要文字可按 Option+Shift+C（不需小幫手）。
