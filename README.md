@@ -1,45 +1,18 @@
-# Copy Page as PDF
+# Copy Page as Text
 
-Turn the current web page into a PDF and put the **file** on your clipboard, so you can paste it straight into ChatGPT, Claude, Gemini, Slack, Mail, Finder, etc. with Cmd+V.
+Press **Cmd+Shift+P** (Ctrl+Shift+P) or click the toolbar icon to copy everything you can see on the current page, as text, to your clipboard. Paste it into an AI chat, a chat app or a note as context.
 
-Two ways to use it:
+- Copies what *your* browser rendered, including content behind logins, comments and reviews that have loaded, and text inside frames.
+- If you have selected text, only the selection is copied.
+- The copied text starts with the page title, URL and time.
+- Content that loads only when you scroll (for example more reviews) must be scrolled into view first.
 
-- **Print dialog:** press Cmd+P → Destination → *See more…* → **Copy PDF to Clipboard** → Print. Chrome remembers the choice, so next time it is just Cmd+P → Print. Page range, layout, margins and scale work as usual.
-- **One click:** click the toolbar icon, or press Option+Shift+P (Alt+Shift+P). A ✓ badge means the PDF is on your clipboard.
-
-## Install the clipboard helper
-
-Browsers do not let extensions put files on the clipboard, so a tiny local helper does that one step. Install it once (macOS or Linux):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main/install.sh | bash
-```
-
-It installs one Perl script (`~/Library/Application Support/CopyPagePDF` on macOS, `~/.local/share/copy-page-pdf` on Linux) and registers it for Chrome, Brave, Edge, Arc and Chromium. No admin rights, no background process: Chrome starts it only when you copy a page. Linux needs `xclip`.
-
-Uninstall: `curl -fsSL https://raw.githubusercontent.com/EasonC13/copy-page-pdf/main/install.sh | bash -s -- --uninstall`
-
-Without the helper, the extension falls back to downloading the PDF.
-
-Windows is not supported yet.
-
-## Notes
-
-- The one-click mode briefly shows Chrome's "started debugging this browser" bar. That is the permission used to run Chrome's own print-to-PDF engine on the tab; it detaches immediately afterwards. The print-dialog mode does not use it.
-- PDFs are written to `~/Library/Caches/CopyPagePDF` (macOS) or `~/.cache/copy-page-pdf` (Linux) and deleted after 2 days.
-- Nothing is uploaded anywhere. See [PRIVACY.md](PRIVACY.md).
+No helper, no account, no network requests. See [PRIVACY.md](PRIVACY.md).
 
 ## Development
-
-Load `extension/` with chrome://extensions → Developer mode → Load unpacked, then run `bash install.sh` from this folder.
+Load `extension/` with chrome://extensions → Developer mode → Load unpacked.
 
 ---
 
 ### 中文說明
-
-一鍵把網頁轉成 PDF 檔並放進剪貼簿，到 ChatGPT 直接 Cmd+V 就是附件。
-
-- 列印對話框：Cmd+P →「目的地」→「查看更多」→ 選「Copy PDF to Clipboard」→ 列印。之後 Chrome 會記住。
-- 一鍵：點工具列圖示，或按 Option+Shift+P。
-
-第一次使用前，在終端機執行上面那行 `curl ... | bash` 安裝剪貼簿小幫手（瀏覽器不允許擴充功能直接把檔案放進剪貼簿）。
+按 Cmd+Shift+P（Windows：Ctrl+Shift+P）或點工具列圖示，把目前頁面上看得到的所有文字（含留言、評論）複製到剪貼簿，直接貼給 ChatGPT、Discord 等當 context。有反白文字時只複製反白部分；需要捲動才載入的內容請先捲到。

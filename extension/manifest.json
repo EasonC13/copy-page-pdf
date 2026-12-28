@@ -1,22 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "Copy Page as PDF",
-  "version": "1.2.1",
-  "description": "Save the current page as a PDF and copy the file to your clipboard, ready to paste as an attachment.",
+  "name": "Copy Page as Text",
+  "version": "2.0.0",
+  "description": "Copy everything you see on the page as text to your clipboard, ready to paste as context.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3muZvVVlGjYgH8uCN/JftKCfGYfTGiImWynmhN3DZUgnngPsAOC6U6l9gtcuFjUBo817d9s+cWC0WvFdl5+eEKl5P6BctKhQ1T9adMnvP2awjxk/53LaNDEohPwbAJAZvdO1lYjq1yUfr5ISkSBa7PVwPZaeMN9A2OpDFY4wtNp/yuaEfpjtPlM4uhaIktxJy9fxbgUbuh8EhPgWbEbGZP+fEYDd6H8vyV+WNXvXiUXmFaQ3F94pTvKx7mmikRnAqo0RdM6q7SKLemuNvIhOqKNFdrS/F+tJcMjoHIiYKwfX4ZwhObozVBQosS2jtJuNezbk1VwebK+IDUcmW0LkuQIDAQAB",
   "permissions": [
-    "debugger",
     "activeTab",
-    "nativeMessaging",
-    "downloads",
-    "notifications",
-    "printerProvider"
+    "scripting",
+    "clipboardWrite"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Copy page as PDF (Cmd/Ctrl+Shift+P)",
+    "default_title": "Copy page content (Cmd/Ctrl+Shift+P)",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",
@@ -36,7 +33,7 @@
         "default": "Ctrl+Shift+P",
         "mac": "Command+Shift+P"
       },
-      "description": "Copy page as PDF"
+      "description": "Copy page content"
     }
   }
 }
