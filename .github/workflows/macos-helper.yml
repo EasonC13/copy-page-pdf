@@ -1,0 +1,31 @@
+name: macOS helper DMG
+on:
+  push:
+    tags: ["helper-v*"]
+    paths: ["macos/**", ".github/workflows/macos-helper.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          V="${GITHUB_REF_NAME#helper-v}"; [[ "$GITHUB_REF_TYPE" == tag ]] || V="0.0.0-dev"
+          VERSION="$V" bash macos/build.sh
+          lipo -info "macos/build/Copy Page PDF Helper.app/Contents/MacOS/CopyPagePDFHelper"
+          shasum -a 256 macos/build/*.dmg | tee macos/build/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CopyPagePDFHelper-dmg
+          path: |
+            macos/build/*.dmg
+            macos/build/SHA256.txt
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: "Unsigned (ad-hoc) build. First open: right-click the app and choose Open, or use System Settings > Privacy & Security > Open Anyway."
+        run: gh release create "$GITHUB_REF_NAME" macos/build/*.dmg macos/build/SHA256.txt --title "macOS helper ${GITHUB_REF_NAME#helper-v}" --notes "$NOTES"
