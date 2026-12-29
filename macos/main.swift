@@ -86,7 +86,10 @@ func serve() {
     do { try pdf.write(to: file) } catch { reply(["ok": false, "error": "write: \(error.localizedDescription)"]); return }
     let pb = NSPasteboard.general
     pb.clearContents()
-    let ok = pb.writeObjects([file as NSURL])
+    // Write the file URL eagerly (writeObjects can be lazy and is lost when this short-lived process exits).
+    let item = NSPasteboardItem()
+    var ok = item.setString(file.absoluteString, forType: .fileURL)
+    ok = pb.writeObjects([item]) && ok
     reply(ok ? ["ok": true, "path": file.path, "bytes": pdf.count] : ["ok": false, "error": "clipboard write failed", "path": file.path])
 }
 
